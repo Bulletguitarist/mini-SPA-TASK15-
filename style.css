@@ -1,0 +1,139 @@
+/* =========================
+   GLOBAL RESET
+   ========================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    color: #263238;
+}
+
+/* =========================
+   HEADER
+   ========================= */
+header {
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.15);
+
+    padding: 25px 20px;
+    text-align: center;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+header h1 {
+    color: white;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   NAVIGATION
+   ========================= */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    position: relative;
+    padding: 6px 0;
+
+    transition: color 0.3s ease;
+}
+
+/* Hover underline animation */
+nav a::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: white;
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* =========================
+   MAIN APP CONTAINER
+   ========================= */
+#app {
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 40px;
+
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+
+    box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+
+    animation: fadeIn 0.4s ease;
+}
+
+/* =========================
+   CONTENT STYLING
+   ========================= */
+#app h2 {
+    margin-bottom: 15px;
+    color: #1a237e;
+}
+
+#app p {
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+/* =========================
+   LOADER
+   ========================= */
+.loader {
+    display: none;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 20px;
+    color: white;
+}
+
+/* =========================
+   ANIMATION
+   ========================= */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    #app {
+        margin: 30px 15px;
+        padding: 25px;
+    }
+}
